@@ -250,6 +250,25 @@ public class BookService
         _bookCopies.Add(newBookItem);
     }
 
+    public void AddBookCopies(AddBookCopyViewModel vm)
+    {
+        ArgumentNullException.ThrowIfNull(vm, nameof(vm));
+        var book = _books.FirstOrDefault(b => b.Id == vm.BookId) ?? throw new KeyNotFoundException("Book not found");
+        for (int i = 0; i < vm.NumberOfCopies; i++)
+        {
+            var copy = new BookCopy
+            {
+                Id = Guid.NewGuid(),
+                CoverImageUrl = vm.CoverImageUrl,
+                Condition = vm.Condition,
+                Source = vm.Source,
+                AddedDate = DateTime.Now,
+                Book = book
+            };
+            _bookCopies.Add(copy);
+        }
+    }
+
     public IEnumerable<BookListViewModel> GetBooks()
     {
         return _books.Select(b => new BookListViewModel
@@ -259,7 +278,7 @@ public class BookService
             ISBN = b.ISBN,
             Description = b.Description,
             Genre = b.Genre,
-            
+
             PublishedDate = b.PublishedDate,
             CoverImageUrl = _bookCopies.FirstOrDefault(bi => bi.Book.Id == b.Id)?.CoverImageUrl,
             AuthorName = _authors.FirstOrDefault(a => a.Books.Any(bk => bk.Id == b.Id))?.Name,
@@ -299,7 +318,7 @@ public class BookService
         book.Description = vm.Description;
         book.Genre = vm.Genre;
         book.PublishedDate = vm.PublishedDate;
-        
+
 
         var author = _authors.FirstOrDefault(a => a.Id == vm.AuthorId);
         if (author == null)

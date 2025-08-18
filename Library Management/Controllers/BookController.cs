@@ -16,13 +16,23 @@ namespace Library_Management.Controllers
             return View();
         }
 
-     
+        [HttpPost]
+        public IActionResult Add(AddBookViewModel vm)
+        {
+            if (!ModelState.IsValid)
+            {
+                return View(vm);
+            }
+
+            BookService.Instance.AddBook(vm);
+            return RedirectToAction("Index");
+        }
+
         public IActionResult EditModal(Guid id)
         {
             var editBookViewModel = BookService.Instance.GetBookById(id);
             if (editBookViewModel == null) return NotFound();
 
-          
             return PartialView("_EditBookPartial", editBookViewModel);
         }
 
@@ -43,7 +53,6 @@ namespace Library_Management.Controllers
 
         public IActionResult DeleteModal(Guid id)
         {
-            
             return PartialView("_DeletePartial");
         }
 
@@ -61,6 +70,21 @@ namespace Library_Management.Controllers
             return View(book);
         }
 
+        public IActionResult AddCopy(Guid id)
+        {
+            var vm = new AddBookCopyViewModel { BookId = id };
+            return View(vm);
+        }
 
+        [HttpPost]
+        public IActionResult AddCopy(AddBookCopyViewModel vm)
+        {
+            if (!ModelState.IsValid)
+            {
+                return View(vm);
+            }
+            BookService.Instance.AddBookCopies(vm);
+            return RedirectToAction("Details", new { id = vm.BookId });
+        }
     }
 }
