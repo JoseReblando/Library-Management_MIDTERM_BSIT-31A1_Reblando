@@ -1,20 +1,32 @@
-﻿namespace Library_Management.Models
+﻿using System.Diagnostics;
+using Library_Management.Models;
+using Microsoft.AspNetCore.Mvc;
+
+namespace Library_Management.Controllers
 {
-    public class AddBookViewModel
+    public class HomeController : Controller
     {
-        public string? Title { get; set; }
-        public string? ISBN { get; set; }
-        public string? Description { get; set; }
-        public string? Genre { get; set; }
-        public DateTime? PublishedDate { get; set; }
+        private readonly ILogger<HomeController> _logger;
 
-        // BookItem-specific fields
-        public string? CoverImageUrl { get; set; }
-        public string? Condition { get; set; }
-        public string? Source { get; set; }
+        public HomeController(ILogger<HomeController> logger)
+        {
+            _logger = logger;
+        }
 
-        // Author-specific fields
-        public string? Author { get; set; }
-        public string? AuthorProfileImageUrl { get; set; }
+        public IActionResult Index()
+        {
+            return View();
+        }
+
+        public IActionResult Privacy()
+        {
+            return View();
+        }
+
+        [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
+        public IActionResult Error()
+        {
+            return View(new ErrorViewModel { RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier });
+        }
     }
 }

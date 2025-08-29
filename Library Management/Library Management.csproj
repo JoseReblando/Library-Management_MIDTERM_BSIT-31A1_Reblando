@@ -8,11 +8,11 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <Content Remove="Views\Book\AddCopy.cshtml" />
+    <Content Remove="Views\Book\_AddCopiesPartial.cshtml" />
   </ItemGroup>
 
   <ItemGroup>
-    <None Include="Views\Book\AddCopy.cshtml" />
+    <None Include="Views\Book\_AddCopiesPartial.cshtml" />
   </ItemGroup>
 
   <ItemGroup>
